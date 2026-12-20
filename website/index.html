@@ -88,7 +88,7 @@ function render(){
   el('.download').href=t.download
   el('.download').textContent='下载 ZIP ↓  '+(t.size>=1048576?(t.size/1048576).toFixed(1)+' MB':t.size<1024?t.size+' B':(t.size/1024).toFixed(1)+' KB')
   el('.edit').hidden=!catalog.studio
-  el('.edit').href=catalog.studio+'?lang=zh-Hans&catalog='+encodeURIComponent(t.id)
+  el('.edit').href=catalog.studio+'?lang=zh-Hans&v='+catalog.studioVersion+'&catalog='+encodeURIComponent(t.id)
   main.append(card)
  }
  $('output').textContent=main.children.length+' 款主题'

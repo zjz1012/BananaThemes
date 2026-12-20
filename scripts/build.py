@@ -110,6 +110,7 @@ def build(root=ROOT, output=None):
     html = (root / 'website/index.html').read_text(encoding='utf8')
     if (output / 'studio/index.html').exists():
         data['studio'] = 'studio/'
+        data['studioVersion'] = hashlib.sha256((output / 'studio/index.html').read_bytes()).hexdigest()[:16]
     embedded = json.dumps(data).replace('<', r'\u003c')
     (output / 'index.html').write_text(html.replace('/*CATALOG*/null', embedded), encoding='utf8')
     (output / 'index.json').write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n', encoding='utf8', newline='\n')

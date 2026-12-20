@@ -1,4 +1,7 @@
 """Generate screenshots with the pinned BananaLinux checkout and embed its editor."""
+import hashlib
+import json
+import re
 import shutil
 import subprocess
 import sys
@@ -8,7 +11,7 @@ from pathlib import Path
 from build import ROOT, build
 
 
-def studio(source, out):
+def studio(source, out, items):
     target = out / 'studio'
     shutil.copytree(source / 'tools/theme-studio', target, dirs_exist_ok=True,
                     ignore=shutil.ignore_patterns('tests', '*.py', '*.cpp', '*.sh'))
@@ -20,14 +23,24 @@ def studio(source, out):
     hook = '  offerDraft();'
     if js.count(hook) != 1:
         raise RuntimeError('Review Studio startup integration')
-    js = js.replace(hook, (ROOT / 'website/import.js').read_text(encoding='utf8'))
+    # Keep the editor independent of cached copies of the device feed.
+    packages = [{k: t[k] for k in ('id', 'download', 'sha256')} for t in items]
+    loader = (ROOT / 'website/import.js').read_text(encoding='utf8')
+    js = js.replace(hook, loader.replace('/*PACKAGES*/[]', json.dumps(packages)))
     app.write_text(js, encoding='utf8')
+    page = target / 'index.html'
+    def version(match):
+        path = match[1]
+        digest = hashlib.sha256((target / path).read_bytes()).hexdigest()[:16]
+        return f'"{path}?v={digest}"'
+    html = re.sub(r'"([a-zA-Z0-9_./-]+\.(?:js|css))"', version, page.read_text(encoding='utf8'))
+    page.write_text(html, encoding='utf8')
 
 
 def render(source, editor):
     out = ROOT / 'dist'
-    studio(editor, out)
     data = build()
+    studio(editor, out, data['themes'])
     dest = out / 'shots'
     dest.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as temp:
