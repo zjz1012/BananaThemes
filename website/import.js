@@ -1,0 +1,17 @@
+  // Catalog imports leave the editor's existing auto-saved draft untouched.
+  const catalogId = new URLSearchParams(location.search).get("catalog");
+  if (!catalogId) offerDraft();
+  else (async () => {
+    const index = await (await fetch("../index.json")).json();
+    const item = index.themes.find(t => t.id === catalogId);
+    if (!item || !/^packages\/[a-z0-9.-]+\.zip$/.test(item.download)) throw Error("Theme unavailable");
+    const bytes = await (await fetch("../" + item.download)).arrayBuffer();
+    const hash = await crypto.subtle.digest("SHA-256", bytes);
+    const hex = Array.from(new Uint8Array(hash), n => n.toString(16).padStart(2,"0")).join("");
+    if (hex !== item.sha256) throw Error("Invalid download");
+    await openFiles([new File([bytes], item.id + ".zip")]);
+    setStatus("从主题库打开 · 请使用 Export 保存修改，本次不自动保存草稿", "ok");
+  })().catch(error => {
+    alert("无法导入主题，请手动打开 ZIP。 " + error.message);
+    offerDraft();
+  });
