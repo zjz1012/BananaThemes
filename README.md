@@ -15,7 +15,7 @@ BananaOS 双屏掌机主题库，现有 **18 款布局主题**和 **6 款配色�
 
 ## 安装到掌机
 
-1. 在商店选择主题，点击「下载 ZIP」。只需下载单个主题包。
+1. 在商店选择主题，点击「下载 ZIP」。如果主下载中断，可点「备用下载」从 GitHub Releases 获取同一份 ZIP。
 2. 将 ZIP **直接解压到存储卡的 `banana/themes/`**。如果已有同名文件或文件夹，先备份。
 3. 在掌机的「设置 → 外观与声音 → 主题」中选择刚安装的主题。
 
@@ -69,7 +69,7 @@ make -C engine/ui host -j4
 python scripts/render.py engine studio-zh
 ```
 
-使用 HTTPS 或 localhost 测试编辑器导入。GitHub Pages 的发布源选择 GitHub Actions。PR 触发测试和构建，推送到 main 或在 main 手动运行工作流后发布 `dist/`。发布时使用干净目录，本地重复构建不会清理旧 ZIP。
+使用 HTTPS 或 localhost 测试编辑器导入。GitHub Pages 的发布源选择 GitHub Actions。PR 触发测试和构建，推送到 main 或在 main 手动运行工作流后发布 `dist/`。首次在自己的仓库部署前，请先创建名为 `packages-v1` 的公开 Release。发布流程只追加新文件，并校验归档摘要、恢复历史下载路径。发布时使用干净目录，本地重复构建不会清理旧 ZIP。
 
 </details>
 
@@ -78,7 +78,8 @@ python scripts/render.py engine studio-zh
 
 - 仅处理 `schema_version` 为整数 `1` 的索引。`themes` 数组中的每一项包含清单必填字段，安装记录按来源和 `id` 区分。
 - 将 `version` 按三段整数比较，只更新到更高版本。若声明了 `min_os_version`，系统版本未知或低于要求时跳过。
-- 以索引 URL 为基准解析 `download`。线上只保留当前版本，每次更新都应重新获取索引。
+- 以索引 URL 为基准解析 `download`。索引只列当前版本。[历史 ZIP](https://github.com/zjz1012/BananaThemes/releases/tag/packages-v1) 同时保留在 Pages 原路径和 Releases，供断点续传。
+- 可选字段 `mirrors` 是备用 ZIP 的绝对 HTTPS 地址数组。优先使用 `download`，失败后按顺序尝试备用地址，允许 GitHub 下载重定向。仅对相同 SHA-256 的包复用断点，收到完整响应时应从头写入。旧客户端可忽略该字段。
 - 使用可信 HTTPS 源，下载后核对 `size` 字节数和 `sha256` 小写十六进制摘要。当前索引未签名，摘要无法验证发布者身份。
 - `palette` 提供色板。可选的 `preview` 是截图路径前缀，追加 `home-top.png`、`home-bot.png`、`lib-top.png` 或 `lib-bot.png`。索引顶层的 `studio` 和 `studioVersion` 分别提供编辑器路径和缓存版本。
 - 参考脚本不解压或写卡。设备端安装需限制解压体积、检查路径和符号链接、保护用户文件，并在渲染失败时恢复备份。

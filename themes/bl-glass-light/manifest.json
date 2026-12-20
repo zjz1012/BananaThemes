@@ -5,6 +5,16 @@
   "author": "BananaOS",
   "type": "layout",
   "license": "MIT + CC0",
-  "version": "1.0.0",
-  "description": "明亮的白色毛玻璃面板和圆角主机图标。"
+  "version": "1.0.1",
+  "description": "明亮的白色毛玻璃面板和圆角主机图标。",
+  "exclude": [
+    "bl-glass-light/dark-bottom-frost.jpg",
+    "bl-glass-light/dark-bottom.jpg",
+    "bl-glass-light/dark-home-bottom.jpg",
+    "bl-glass-light/dark-home-top.jpg",
+    "bl-glass-light/dark-library-bottom.jpg",
+    "bl-glass-light/dark-library-top.jpg",
+    "bl-glass-light/dark-top-frost.jpg",
+    "bl-glass-light/dark-top.jpg"
+  ]
 }

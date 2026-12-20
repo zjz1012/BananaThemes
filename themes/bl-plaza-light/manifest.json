@@ -5,6 +5,12 @@
   "author": "BananaOS",
   "type": "layout",
   "license": "MIT + CC BY 4.0 + OFL 1.1",
-  "version": "1.0.0",
-  "description": "浅色条纹与圆点背景，搭配彩色主机磁贴。"
+  "version": "1.0.1",
+  "description": "浅色条纹与圆点背景，搭配彩色主机磁贴。",
+  "exclude": [
+    "bl-plaza-light/dark-bottom-frost.jpg",
+    "bl-plaza-light/dark-bottom.jpg",
+    "bl-plaza-light/dark-top-frost.jpg",
+    "bl-plaza-light/dark-top.jpg"
+  ]
 }

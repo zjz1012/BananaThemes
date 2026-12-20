@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+from http.client import HTTPException
 import re
 from pathlib import Path
 from urllib.parse import urljoin
@@ -29,10 +30,21 @@ def fetch(url, key, installed, os_version, output):
     path = item['download']
     if not re.fullmatch(r'packages/[a-z0-9.-]+\.zip', path) or not 0 < item['size'] <= 68 * 1024**2:
         raise ValueError('Invalid package metadata')
-    with urlopen(urljoin(base, path), timeout=30) as response:
-        content = response.read(item['size'] + 1)
-    if len(content) != item['size'] or hashlib.sha256(content).hexdigest() != item['sha256']:
-        raise ValueError('Invalid package integrity')
+    sources = [urljoin(base, path)]
+    for mirror in item.get('mirrors', []):
+        if isinstance(mirror, str) and mirror.startswith('https://'):
+            sources.append(mirror)
+    for source in sources:
+        try:
+            with urlopen(source, timeout=30) as response:
+                content = response.read(item['size'] + 1)
+            if len(content) != item['size'] or hashlib.sha256(content).hexdigest() != item['sha256']:
+                raise ValueError('Invalid package integrity')
+            break
+        except (OSError, HTTPException, ValueError) as error:
+            failure = error
+    else:
+        raise failure
     target = output / Path(path).name
     with target.open('xb') as stream:
         stream.write(content)

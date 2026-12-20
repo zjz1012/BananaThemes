@@ -5,6 +5,16 @@
   "author": "BananaOS",
   "type": "layout",
   "license": "MIT + CC0",
-  "version": "1.0.0",
-  "description": "深色磨砂玻璃面板搭配圆角主机图标。"
+  "version": "1.0.1",
+  "description": "深色磨砂玻璃面板搭配圆角主机图标。",
+  "exclude": [
+    "bl-glass-dark/light-bottom-frost.jpg",
+    "bl-glass-dark/light-bottom.jpg",
+    "bl-glass-dark/light-home-bottom.jpg",
+    "bl-glass-dark/light-home-top.jpg",
+    "bl-glass-dark/light-library-bottom.jpg",
+    "bl-glass-dark/light-library-top.jpg",
+    "bl-glass-dark/light-top-frost.jpg",
+    "bl-glass-dark/light-top.jpg"
+  ]
 }

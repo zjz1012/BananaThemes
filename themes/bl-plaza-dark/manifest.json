@@ -5,6 +5,12 @@
   "author": "BananaOS",
   "type": "layout",
   "license": "MIT + CC BY 4.0 + OFL 1.1",
-  "version": "1.0.0",
-  "description": "夜间广场的彩色磁贴，使用 L、R 调整网格大小。"
+  "version": "1.0.1",
+  "description": "夜间广场的彩色磁贴，使用 L、R 调整网格大小。",
+  "exclude": [
+    "bl-plaza-dark/light-bottom-frost.jpg",
+    "bl-plaza-dark/light-bottom.jpg",
+    "bl-plaza-dark/light-top-frost.jpg",
+    "bl-plaza-dark/light-top.jpg"
+  ]
 }

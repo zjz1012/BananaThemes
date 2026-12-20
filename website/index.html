@@ -39,7 +39,7 @@ dialog{border:0;padding:8px;border-radius:14px;background:#151515;width:min(98vw
 <figure><div class="tabs"><button>首页</button><button>游戏库</button></div>
 <button class="screens" aria-label="放大双屏预览"><img alt="上屏"><img alt="下屏"></button></figure>
 <div><div class="pair"><h2></h2><div class="colors"></div></div><small></small><p></p>
-<footer><a class="action download" download></a><a class="action edit" target="_blank" rel="noopener">用中文编辑器打开 ↗</a></footer></div>
+<footer><a class="action download" download></a><a class="mirror" hidden>备用下载</a><a class="action edit" target="_blank" rel="noopener">用中文编辑器打开 ↗</a></footer></div>
 </article></template>
 <script>
 const catalog=/*CATALOG*/null
@@ -87,6 +87,10 @@ function render(){
   el('p').textContent=t.description+(t.min_os_version?' 需要 OS ≥ '+t.min_os_version:'')
   el('.download').href=t.download
   el('.download').textContent='下载 ZIP ↓  '+(t.size>=1048576?(t.size/1048576).toFixed(1)+' MB':t.size<1024?t.size+' B':(t.size/1024).toFixed(1)+' KB')
+  if(t.mirrors?.length){
+   el('.mirror').hidden=false
+   el('.mirror').href=t.mirrors[0]
+  }
   el('.edit').hidden=!catalog.studio
   el('.edit').href=catalog.studio+'?lang=zh-Hans&v='+catalog.studioVersion+'&catalog='+encodeURIComponent(t.id)
   main.append(card)

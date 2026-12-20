@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+concurrency:
+  group: catalog-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -40,12 +43,37 @@ jobs:
           sparse-checkout: tools/theme-studio
           persist-credentials: false
       - run: python scripts/render.py engine studio-zh
-      - uses: actions/upload-pages-artifact@v3
+        env:
+          THEME_RELEASE_REPO: ${{ github.repository }}
+      - uses: actions/upload-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: catalog
+          path: dist
+          retention-days: 1
+  archive:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: catalog
+          path: dist
+      - name: Archive new packages and restore old Pages URLs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/archive.py
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
   deploy:
-    needs: build
+    needs: archive
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:

@@ -2,6 +2,7 @@
 import hashlib
 import io
 import json
+import os
 import re
 import zipfile
 from pathlib import Path
@@ -68,6 +69,12 @@ def package(folder):
         seen.add(name.casefold())
         files[name] = path
     require(sum(p.stat().st_size for p in files.values()) <= 64 * 1024**2, 'Package exceeds 64 MiB')
+    # Explicit opt-out only: expressions can construct paths at runtime.
+    for name in meta.get('exclude', []):
+        require(name in files and name.startswith(key + '/') and name.endswith('.jpg'),
+                f'Invalid wallpaper exclusion {name}')
+        require(name not in json.dumps(theme, ensure_ascii=False), f'Referenced wallpaper {name}')
+        del files[name]
     for ref in references(theme):
         require(ref in files, f'Missing resource {ref}')
     buffer = io.BytesIO()
@@ -103,6 +110,9 @@ def build(root=ROOT, output=None):
         if all((output / 'shots' / f'{key}-{view}-{side}.png').exists()
                for view in ('home', 'lib') for side in ('top', 'bot')):
             item['preview'] = f'shots/{key}-'
+        repository = os.environ.get('THEME_RELEASE_REPO')
+        if repository:
+            item['mirrors'] = [f"https://github.com/{repository}/releases/download/packages-v1/{Path(item['download']).name}"]
         items.append(item)
         print(item['id'], item['version'], item['size'])
     require(items, 'No themes')

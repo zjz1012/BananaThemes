@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 from pathlib import Path
 
 from build import ROOT, build
@@ -48,7 +49,11 @@ def render(source, editor):
         subprocess.run(['bash','ui/tests/fixture.sh',fx], cwd=source, check=True)
         for item in data['themes']:
             key = item['id']
-            theme = ROOT / 'themes' / key / item['entry']
+            # Render exactly what a user installs, including resource exclusions.
+            installed = Path(temp) / 'installed' / key
+            with zipfile.ZipFile(out / item['download']) as archive:
+                archive.extractall(installed)
+            theme = installed / item['entry']
             subprocess.run(['ui/banana-ui','--headless',str(dest / (key+'-')),
                             '--size','640x480','--assets','ui/assets/rnds','--banana','ui/assets/banana',
                             '--systems','system/rootfs/etc/banana/systems.conf',
