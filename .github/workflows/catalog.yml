@@ -25,7 +25,13 @@ jobs:
           path: engine
           persist-credentials: false
       - run: sudo apt-get update -qq && sudo apt-get install -y libdrm-dev libfreetype-dev zlib1g-dev
-      - run: make -C engine/ui host -j4
+      - uses: actions/cache@v4
+        id: native
+        with:
+          path: engine/ui/banana-ui
+          key: banana-ui-${{ runner.os }}-${{ runner.arch }}-b1ca1ff3c7d2c64880057feb0955800cf553dd7d
+      - if: steps.native.outputs.cache-hit != 'true'
+        run: make -C engine/ui host -j4
       - run: python scripts/render.py engine
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

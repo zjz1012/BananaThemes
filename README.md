@@ -12,7 +12,7 @@ python -m http.server 8808 --bind 127.0.0.1 --directory dist
 
 打开 http://127.0.0.1:8808/ 搜索主题、查看配色、下载 ZIP。解压到卡上的
 `banana/themes/`，入口必须是 `banana/themes/<id>.json`。先备份同名文件。
-页面展示配色样本，不代表设备渲染截图。
+本地基础构建仅显示色板。线上版可切换首页与游戏库，点击双屏截图放大。
 
 另开终端模拟设备检查更新，下载到当前目录，不覆盖已有文件。
 
@@ -39,3 +39,17 @@ main 推送或手动运行工作流后将整个 dist 发布到 Pages。使用干
   保护用户文件，验证渲染并在失败时恢复备份。
 
 [主题投稿说明](CONTRIBUTING.md) · [BananaOS 主题规范](https://github.com/zjz1012/BananaLinux/blob/main/docs/THEMES.md)
+
+## 双屏预览与编辑器
+
+在 Linux 按 .github/workflows/catalog.yml 固定的提交检出 BananaLinux 到 engine 并安装依赖，然后执行
+
+```sh
+make -C engine/ui host -j4
+python scripts/render.py engine
+```
+
+索引可选字段 studio 指向编辑器。主题 preview 为相对路径前缀，追加 home-top.png、home-bot.png、lib-top.png 或 lib-bot.png。截图使用示例库，未经真机验证。
+
+在线编辑需通过 HTTPS 或 localhost 访问。卡片导入校验 ZIP，不覆盖此前草稿，请用 Export 保存。Studio 的实时预览仅支持布局。
+原生渲染器与编辑器来自 [BananaLinux](https://github.com/zjz1012/BananaLinux/tree/b1ca1ff3c7d2c64880057feb0955800cf553dd7d)，上游 MIT 许可发布于 studio/LICENSE.txt。

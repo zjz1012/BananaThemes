@@ -3,50 +3,97 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Banana Themes · BananaOS 主题库</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;padding:4vw;max-width:1100px;background:#f8f6ef;color:#20231f;font:16px/1.6 system-ui,sans-serif}
-nav,footer,header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-nav{border-bottom:1px solid #cccac0;padding-bottom:20px}a{color:inherit;text-underline-offset:4px}
-strong:before{content:"";display:inline-block;width:25px;height:15px;border-radius:0 0 22px 22px;background:#ffcd25;margin-right:9px}
-h1{font-size:clamp(36px,6vw,64px);letter-spacing:-.05em;margin:42px 0 20px}
-input{padding:13px 18px;border-radius:24px;border:1px solid #cccac0;font:inherit;background:white}
-main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(350px,100%),1fr));gap:24px;margin:24px 0}
-article{border-radius:22px;background:white;overflow:hidden;padding:22px;border:1px solid #e3e0d6}
-section{display:flex;height:150px;border-radius:12px;overflow:hidden}i{flex:1}i:first-child{flex:2}
-h2{margin:20px 0 0}small,p{color:#585c54}footer a{padding:10px 18px;border-radius:22px;background:#ffda44;text-decoration:none;font-weight:bold}
-footer a:hover{background:#ffc823}aside{border-top:1px solid #cccac0;padding-top:20px}
+*{box-sizing:border-box}body{margin:auto;padding:0 5vw 50px;max-width:1360px;background:#f6f5ee;color:#20231f;font:15px/1.6 system-ui,sans-serif}
+a{color:inherit;text-underline-offset:4px}
+nav,header,section,aside,footer,.pair,.tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav,header,aside{justify-content:space-between}
+nav{border-bottom:1px solid #d6d5ca;padding:23px 0;font-size:14px}strong{font-size:19px;letter-spacing:-.6px;margin-right:auto}
+strong:before{content:"";display:inline-block;width:29px;height:16px;border-radius:0 0 22px 22px;background:#ffcc18;margin-right:9px;transform:rotate(-14deg)}
+header{margin:40px 0 24px}h1{font-size:clamp(34px,4vw,54px);letter-spacing:-.055em;margin:0}
+input,button,.action{font:inherit;border:1px solid #d7d8ce;background:white;border-radius:26px;padding:9px 18px;cursor:pointer;text-decoration:none}
+input{width:min(100%,310px);cursor:text}button[aria-pressed=true]{background:#20231f;color:white;border-color:transparent}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(470px,100%),1fr));gap:22px;margin:22px 0 32px}
+article{border-radius:24px;background:white;overflow:hidden;border:1px solid #dedfd6}
+figure{margin:0;background:var(--bg);padding:24px 6%;display:grid;justify-items:center;gap:14px}
+.tabs{background:#ffffff21;border-radius:30px;padding:4px;gap:2px}.tabs button{font-size:13px;background:transparent;border:0;color:white;padding:5px 16px}
+.tabs button[aria-pressed=true]{background:white;color:#191a1a}
+.screens{padding:0;width:min(100%,316px);background:#090a0d;border:7px solid #090a0d;border-radius:12px;display:grid;gap:7px;box-shadow:0 8px 18px #0003;overflow:hidden;cursor:zoom-in}
+img{display:block;width:100%;aspect-ratio:4/3}
+article>div{padding:22px 26px}h2{font-size:25px;margin:0;letter-spacing:-.7px}
+small,p,output,details{color:#595e53}small{font-size:14px}output{margin-left:auto}
+footer{margin-top:20px}.action{font-weight:600;font-size:14px}.download{background:#ffd634;border-color:transparent}button:hover,.action:hover{filter:brightness(.92)}
+.pair{justify-content:space-between}.colors{display:flex;gap:4px}i{width:20px;height:20px;border-radius:50%;border:1px solid #0001}
+aside{border-top:1px solid #cccac0;padding-top:20px}summary{cursor:pointer}
+dialog{border:0;padding:8px;border-radius:14px;background:#151515;width:min(98vw,656px);max-height:96dvh}dialog::backdrop{background:#000b}dialog button{position:sticky;top:0;margin-bottom:6px}dialog img+img{margin-top:8px}
+[hidden]{display:none}button:focus-visible,a:focus-visible{outline:3px solid #4387ff}
+@media(max-width:550px){header{margin:22px 0 16px}input{width:100%}article>div{padding:16px}nav{font-size:13px}section{gap:6px}section button,.action{padding:8px 12px}output{font-size:13px}strong{width:100%}}
 </style>
-<nav><strong>Banana Themes</strong><a href="index.json">主题索引 ↗</a></nav>
-<header><h1>BananaOS 主题库</h1><input type="search" placeholder="搜索主题或作者" aria-label="搜索主题或作者"></header>
-<main aria-live="polite">正在载入…</main>
-<aside>安装方法　将 ZIP 解压到存储卡的 <code>banana/themes/</code>，确保主题 JSON 直接位于该目录，再到系统设置中选择主题。覆盖同名文件前请备份。</aside>
-<template><article><section aria-label="主题色板"></section><h2></h2><small></small><p></p><footer><span></span><a download>下载 ZIP ↓</a></footer></article></template>
+<nav><strong>Banana Themes</strong><a id="studio" target="_blank" rel="noopener">Theme Studio ↗</a><a href="https://github.com/zjz1012/BananaThemes/blob/main/CONTRIBUTING.md">投稿指南 ↗</a></nav>
+<header><h1>BananaOS 主题库</h1><input type="search" placeholder="搜索主题、作者或关键词" aria-label="搜索主题、作者或关键词"></header>
+<section aria-label="主题分类"><button data-type="">全部</button><button data-type="color">配色</button><button data-type="layout">布局</button><output></output></section>
+<main></main>
+<aside><details open><summary>如何安装主题？</summary><p>将 ZIP 解压到存储卡的 <code>banana/themes/</code>，确保主题 JSON 直接位于该目录，再到系统设置中选择主题。覆盖前请备份。</p><p>双屏截图使用 BananaOS 示例游戏库生成。Studio 仅支持布局主题实时预览，修改后请导出保存。</p></details>
+<a href="index.json">主题源 JSON ↗</a></aside>
+<dialog><button>关闭 ×</button><img alt="上屏大图"><img alt="下屏大图"></dialog>
+<template><article>
+<figure><div class="tabs"><button>首页</button><button>游戏库</button></div>
+<button class="screens" aria-label="放大双屏预览"><img alt="上屏"><img alt="下屏"></button></figure>
+<div><div class="pair"><h2></h2><div class="colors"></div></div><small></small><p></p>
+<footer><a class="action download" download></a><a class="action edit" target="_blank" rel="noopener">在 Studio 编辑 ↗</a></footer></div>
+</article></template>
 <script>
-const main=document.querySelector('main'), search=document.querySelector('input')
 const catalog=/*CATALOG*/null
-Promise.resolve(catalog).then(({themes})=>{
- function render(){
-  main.replaceChildren()
-  for(const t of themes){
-   if(![t.name,t.author,t.description,t.id].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))continue
-   const card=document.querySelector('template').content.cloneNode(true)
-   const el=s=>card.querySelector(s)
-   for(const color of t.palette){
-    const swatch=document.createElement('i')
-    swatch.style.backgroundColor=color
-    swatch.title=color
-    el('section').append(swatch)
-   }
-   if(!t.palette.length)el('section').hidden=true
-   el('h2').textContent=t.name
-   el('small').textContent=[t.type==='layout'?'布局':'配色',t.author,'v'+t.version,t.license].join(' · ')
-   el('p').textContent=t.description
-   el('span').textContent=(t.size/1024).toFixed(1)+' KB'+(t.min_os_version?' · OS ≥ '+t.min_os_version:'')
-   el('a').href=t.download
-   main.append(card)
+const $=s=>document.querySelector(s),main=$('main'),search=$('input'),dialog=$('dialog')
+const filters=[...document.querySelectorAll('[data-type]')]
+let type=''
+$('#studio').href=catalog.studio||'https://bananalinux.github.io/BananaLinux/theme-studio/'
+dialog.onclick=e=>{if(e.target.tagName!=='IMG')dialog.close()}
+function render(){
+ main.replaceChildren()
+ filters.forEach(b=>b.setAttribute('aria-pressed',b.dataset.type===type))
+ for(const t of catalog.themes){
+  if(type&&type!==t.type)continue
+  if(![t.name,t.author,t.description,t.id].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))continue
+  const card=$('template').content.cloneNode(true),el=s=>card.querySelector(s)
+  const colors=el('.colors')
+  for(const color of t.palette){
+   const swatch=document.createElement('i')
+   swatch.style.backgroundColor=color
+   swatch.title=color
+   colors.append(swatch)
   }
-  if(!main.children.length)main.textContent='没有匹配的主题'
+  el('figure').hidden=!t.preview
+  if(t.preview){
+   el('figure').style.setProperty('--bg',t.palette[1]||'#20242b')
+   const tabs=[...card.querySelectorAll('.tabs button')],images=[...card.querySelectorAll('img')]
+   function show(n){
+    tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
+    images.forEach((img,i)=>{
+     img.src=t.preview+(n?'lib':'home')+(i?'-bot.png':'-top.png')
+     img.alt=t.name+' '+tabs[n].textContent+(i?'下屏':'上屏')
+    })
+   }
+   tabs.forEach((b,n)=>b.onclick=()=>show(n))
+   show(0)
+   el('.screens').onclick=()=>{
+    dialog.querySelectorAll('img').forEach((img,i)=>img.src=images[i].src)
+    dialog.showModal()
+    dialog.scrollTop=0
+   }
+  }
+  el('h2').textContent=t.name
+  el('small').textContent=['作者 '+t.author,t.type==='layout'?'布局':'配色','v'+t.version,t.license].join(' · ')
+  el('p').textContent=t.description+(t.min_os_version?' 需要 OS ≥ '+t.min_os_version:'')
+  el('.download').href=t.download
+  el('.download').textContent='下载 ZIP ↓  '+(t.size<1024?t.size+' B':(t.size/1024).toFixed(1)+' KB')
+  el('.edit').hidden=!catalog.studio
+  el('.edit').href=catalog.studio+'?catalog='+encodeURIComponent(t.id)
+  main.append(card)
  }
- search.oninput=render
- render()
-}).catch(()=>main.textContent='无法载入主题索引，请刷新重试。')
+ $('output').textContent=main.children.length+' 款主题'
+ if(!main.children.length)main.textContent=search.value?'未找到匹配的主题，请换个关键词。':'这个分类暂无主题。'
+}
+filters.forEach(b=>b.onclick=()=>{type=b.dataset.type;render()})
+search.oninput=render
+render()
 </script></html>
