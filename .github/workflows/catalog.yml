@@ -32,7 +32,14 @@ jobs:
           key: banana-ui-${{ runner.os }}-${{ runner.arch }}-b1ca1ff3c7d2c64880057feb0955800cf553dd7d
       - if: steps.native.outputs.cache-hit != 'true'
         run: make -C engine/ui host -j4
-      - run: python scripts/render.py engine
+      - uses: actions/checkout@v4
+        with:
+          repository: zjz1012/BananaLinux
+          ref: a3f1df69e73b3d57e5cdc14c417ae5170005589b
+          path: studio-zh
+          sparse-checkout: tools/theme-studio
+          persist-credentials: false
+      - run: python scripts/render.py engine studio-zh
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

@@ -28,25 +28,25 @@ dialog{border:0;padding:8px;border-radius:14px;background:#151515;width:min(98vw
 [hidden]{display:none}button:focus-visible,a:focus-visible{outline:3px solid #4387ff}
 @media(max-width:550px){header{margin:22px 0 16px}input{width:100%}article>div{padding:16px}nav{font-size:13px}section{gap:6px}section button,.action{padding:8px 12px}output{font-size:13px}strong{width:100%}}
 </style>
-<nav><strong>Banana Themes</strong><a id="studio" target="_blank" rel="noopener">Theme Studio ↗</a><a href="https://github.com/zjz1012/BananaThemes/blob/main/CONTRIBUTING.md">投稿指南 ↗</a></nav>
+<nav><strong>Banana Themes</strong><a id="studio" target="_blank" rel="noopener">中文主题编辑器 ↗</a><a href="https://github.com/zjz1012/BananaThemes/blob/main/CONTRIBUTING.md">投稿指南 ↗</a></nav>
 <header><h1>BananaOS 主题库</h1><input type="search" placeholder="搜索主题、作者或关键词" aria-label="搜索主题、作者或关键词"></header>
 <section aria-label="主题分类"><button data-type="">全部</button><button data-type="color">配色</button><button data-type="layout">布局</button><output></output></section>
 <main></main>
-<aside><details open><summary>如何安装主题？</summary><p>将 ZIP 解压到存储卡的 <code>banana/themes/</code>，确保主题 JSON 直接位于该目录，再到系统设置中选择主题。覆盖前请备份。</p><p>双屏截图使用 BananaOS 示例游戏库生成。Studio 仅支持布局主题实时预览，修改后请导出保存。</p></details>
+<aside><details open><summary>如何安装主题？</summary><p>将 ZIP 解压到存储卡的 <code>banana/themes/</code>，确保主题 JSON 直接位于该目录，再到系统设置中选择主题。覆盖前请备份。</p><p>双屏截图使用 BananaOS 示例游戏库生成。中文编辑器仅支持布局主题实时预览，修改后请导出保存。</p></details>
 <a href="index.json">主题源 JSON ↗</a></aside>
 <dialog><button>关闭 ×</button><img alt="上屏大图"><img alt="下屏大图"></dialog>
 <template><article>
 <figure><div class="tabs"><button>首页</button><button>游戏库</button></div>
 <button class="screens" aria-label="放大双屏预览"><img alt="上屏"><img alt="下屏"></button></figure>
 <div><div class="pair"><h2></h2><div class="colors"></div></div><small></small><p></p>
-<footer><a class="action download" download></a><a class="action edit" target="_blank" rel="noopener">在 Studio 编辑 ↗</a></footer></div>
+<footer><a class="action download" download></a><a class="action edit" target="_blank" rel="noopener">用中文编辑器打开 ↗</a></footer></div>
 </article></template>
 <script>
 const catalog=/*CATALOG*/null
 const $=s=>document.querySelector(s),main=$('main'),search=$('input'),dialog=$('dialog')
 const filters=[...document.querySelectorAll('[data-type]')]
 let type=''
-$('#studio').href=catalog.studio||'https://bananalinux.github.io/BananaLinux/theme-studio/'
+$('#studio').href='https://zjz1012.github.io/BananaLinux/theme-studio/?lang=zh-Hans'
 dialog.onclick=e=>{if(e.target.tagName!=='IMG')dialog.close()}
 function render(){
  main.replaceChildren()
@@ -88,7 +88,7 @@ function render(){
   el('.download').href=t.download
   el('.download').textContent='下载 ZIP ↓  '+(t.size>=1048576?(t.size/1048576).toFixed(1)+' MB':t.size<1024?t.size+' B':(t.size/1024).toFixed(1)+' KB')
   el('.edit').hidden=!catalog.studio
-  el('.edit').href=catalog.studio+'?catalog='+encodeURIComponent(t.id)
+  el('.edit').href=catalog.studio+'?lang=zh-Hans&catalog='+encodeURIComponent(t.id)
   main.append(card)
  }
  $('output').textContent=main.children.length+' 款主题'

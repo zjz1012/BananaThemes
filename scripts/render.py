@@ -13,6 +13,8 @@ def studio(source, out):
     shutil.copytree(source / 'tools/theme-studio', target, dirs_exist_ok=True,
                     ignore=shutil.ignore_patterns('tests', '*.py', '*.cpp', '*.sh'))
     shutil.copyfile(source / 'LICENSE', target / 'LICENSE.txt')
+    if not (target / 'locales/messages.js').is_file() or not (target / 'i18n.js').is_file():
+        raise RuntimeError('Missing Chinese Studio translations')
     app = target / 'app.js'
     js = app.read_text(encoding='utf8')
     hook = '  offerDraft();'
@@ -22,9 +24,9 @@ def studio(source, out):
     app.write_text(js, encoding='utf8')
 
 
-def render(source):
+def render(source, editor):
     out = ROOT / 'dist'
-    studio(source, out)
+    studio(editor, out)
     data = build()
     dest = out / 'shots'
     dest.mkdir(exist_ok=True)
@@ -49,4 +51,4 @@ def render(source):
 
 
 if __name__ == '__main__':
-    render(Path(sys.argv[1]).resolve())
+    render(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve())

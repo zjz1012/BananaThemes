@@ -46,13 +46,13 @@ main 推送或手动运行工作流后将整个 dist 发布到 Pages。使用干
 
 ```sh
 make -C engine/ui host -j4
-python scripts/render.py engine
+python scripts/render.py engine studio-zh
 ```
 
 索引可选字段 studio 指向编辑器。主题 preview 为相对路径前缀，追加 home-top.png、home-bot.png、lib-top.png 或 lib-bot.png。截图使用示例库，未经真机验证。
 
 在线编辑需通过 HTTPS 或 localhost 访问。卡片导入校验 ZIP，不覆盖此前草稿，请用 Export 保存。Studio 的实时预览仅支持布局。
-原生渲染器与编辑器来自 [BananaLinux](https://github.com/zjz1012/BananaLinux/tree/b1ca1ff3c7d2c64880057feb0955800cf553dd7d)，上游 MIT 许可发布于 studio/LICENSE.txt。
+顶部直达[中文主题编辑器](https://zjz1012.github.io/BananaLinux/theme-studio/?lang=zh-Hans)。主题卡使用[汉化版源码](https://github.com/zjz1012/BananaLinux/tree/a3f1df69e73b3d57e5cdc14c417ae5170005589b/tools/theme-studio)加上自动导入逻辑，构建前将该提交检出到 studio-zh。原生渲染器来自 [BananaLinux](https://github.com/zjz1012/BananaLinux/tree/b1ca1ff3c7d2c64880057feb0955800cf553dd7d)，上游 MIT 许可发布于 studio/LICENSE.txt。
 
 ## BananaLinux 原版主题
 
