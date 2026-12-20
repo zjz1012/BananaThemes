@@ -81,7 +81,8 @@ def package(folder):
     digest = hashlib.sha256(content).hexdigest()
     url = f"packages/{key}-{meta['version']}-{digest[:12]}.zip"
     item = {k: meta[k] for k in ('id','entry','version','name','description','author','license','type','min_os_version') if k in meta}
-    palette = [theme.get('accent')] + [theme.get('colors', {}).get(k) for k in ('screenBg','panelBody','muted','ink')]
+    accent = theme.get('accent')
+    palette = [accent.get('base') if isinstance(accent, dict) else accent] + [theme.get('colors', {}).get(k) for k in ('screenBg','panelBody','muted','ink')]
     item.update(download=url, size=len(content), sha256=digest,
                 palette=[v for v in palette if isinstance(v,str) and re.fullmatch('#[a-fA-F0-9]{6}', v)])
     return item, content

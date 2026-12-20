@@ -1,0 +1,10 @@
+{
+  "id": "bl-sunset",
+  "entry": "bl-sunset.json",
+  "name": "Sunset",
+  "author": "BananaOS",
+  "type": "color",
+  "license": "MIT",
+  "version": "1.0.0",
+  "description": "两张日落壁纸配合半透明面板与橙色高亮。"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "bl-ocean",
+  "entry": "bl-ocean.json",
+  "name": "Ocean",
+  "author": "BananaOS",
+  "type": "color",
+  "license": "MIT",
+  "version": "1.0.0",
+  "description": "深海蓝色面板，用青色高亮当前选择。"
+}

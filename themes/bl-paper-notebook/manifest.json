@@ -1,0 +1,10 @@
+{
+  "id": "bl-paper-notebook",
+  "entry": "bl-paper-notebook.json",
+  "name": "Paper Notebook",
+  "author": "Banana Theme Studio",
+  "type": "layout",
+  "license": "MIT",
+  "version": "1.0.0",
+  "description": "横线纸、便利贴和荧光笔标出的游戏清单。"
+}

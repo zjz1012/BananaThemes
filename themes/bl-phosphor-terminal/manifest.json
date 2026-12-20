@@ -1,0 +1,10 @@
+{
+  "id": "bl-phosphor-terminal",
+  "entry": "bl-phosphor-terminal.json",
+  "name": "Phosphor Terminal",
+  "author": "Banana Theme Studio",
+  "type": "layout",
+  "license": "MIT",
+  "version": "1.0.0",
+  "description": "复古显示器风格的布局，模拟终端界面。"
+}

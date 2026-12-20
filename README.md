@@ -53,3 +53,9 @@ python scripts/render.py engine
 
 在线编辑需通过 HTTPS 或 localhost 访问。卡片导入校验 ZIP，不覆盖此前草稿，请用 Export 保存。Studio 的实时预览仅支持布局。
 原生渲染器与编辑器来自 [BananaLinux](https://github.com/zjz1012/BananaLinux/tree/b1ca1ff3c7d2c64880057feb0955800cf553dd7d)，上游 MIT 许可发布于 studio/LICENSE.txt。
+
+## BananaLinux 原版主题
+
+本仓库收录 [BananaLinux 0.8.1 的系统主题](https://github.com/zjz1012/BananaLinux/tree/b1ca1ff3c7d2c64880057feb0955800cf553dd7d/system/rootfs/usr/share/banana/themes) 19 款和 [文档示例](https://github.com/zjz1012/BananaLinux/tree/b1ca1ff3c7d2c64880057feb0955800cf553dd7d/docs/themes) 3 款。10 款 Studio 预设已经包含在系统主题中。原作者和主题名称保留，文件名以 bl- 开头，避免替换内置文件。如果卡上已有同名内置主题，菜单可能出现同名项。1.0.0 是本仓库首次打包的版本。
+
+每个包的资源目录含 NOTICE.txt，注明来源和授权。Glass 的部分图标使用 CC0，Plaza 的部分图标使用 CC BY 4.0，Nunito 使用 OFL 1.1，具体归属见包内说明。这些上游内容适用各自的许可。scripts/import_banana.py 是首次导入脚本，需在尚未创建 bl- 目录时使用。

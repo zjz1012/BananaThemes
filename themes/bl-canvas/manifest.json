@@ -1,0 +1,10 @@
+{
+  "id": "bl-canvas",
+  "entry": "bl-canvas.json",
+  "name": "Canvas",
+  "author": "BananaOS",
+  "type": "layout",
+  "license": "MIT",
+  "version": "1.0.0",
+  "description": "自定义布局入门示例，适合在 Studio 中拆解双屏元素。"
+}

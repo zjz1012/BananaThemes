@@ -1,0 +1,10 @@
+{
+  "id": "bl-terminal",
+  "entry": "bl-terminal.json",
+  "name": "Terminal",
+  "author": "BananaOS",
+  "type": "color",
+  "license": "MIT",
+  "version": "1.0.0",
+  "description": "黑底荧光绿，保留系统默认布局。"
+}

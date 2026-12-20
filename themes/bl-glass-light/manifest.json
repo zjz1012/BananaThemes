@@ -1,0 +1,10 @@
+{
+  "id": "bl-glass-light",
+  "entry": "bl-glass-light.json",
+  "name": "Glass light",
+  "author": "BananaOS",
+  "type": "layout",
+  "license": "MIT + CC0",
+  "version": "1.0.0",
+  "description": "明亮的白色毛玻璃面板和圆角主机图标。"
+}

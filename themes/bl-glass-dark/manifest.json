@@ -1,0 +1,10 @@
+{
+  "id": "bl-glass-dark",
+  "entry": "bl-glass-dark.json",
+  "name": "Glass dark",
+  "author": "BananaOS",
+  "type": "layout",
+  "license": "MIT + CC0",
+  "version": "1.0.0",
+  "description": "深色磨砂玻璃面板搭配圆角主机图标。"
+}

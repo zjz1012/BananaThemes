@@ -1,0 +1,10 @@
+{
+  "id": "bl-sakura",
+  "entry": "bl-sakura.json",
+  "name": "Sakura",
+  "author": "BananaOS",
+  "type": "color",
+  "license": "MIT",
+  "version": "1.0.0",
+  "description": "以樱花粉为主色的系统配色。"
+}

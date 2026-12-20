@@ -1,0 +1,10 @@
+{
+  "id": "bl-coral-reef",
+  "entry": "bl-coral-reef.json",
+  "name": "Coral Reef",
+  "author": "Banana Theme Studio",
+  "type": "layout",
+  "license": "MIT",
+  "version": "1.0.0",
+  "description": "光束穿过海水，气泡沿着贝壳形列表升起。"
+}

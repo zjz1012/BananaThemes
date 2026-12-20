@@ -1,0 +1,10 @@
+{
+  "id": "bl-orbital-hud",
+  "entry": "bl-orbital-hud.json",
+  "name": "Orbital HUD",
+  "author": "Banana Theme Studio",
+  "type": "layout",
+  "license": "MIT",
+  "version": "1.0.0",
+  "description": "科幻驾驶舱的瞄准环与任务日志。"
+}

@@ -1,0 +1,10 @@
+{
+  "id": "bl-swiss-poster",
+  "entry": "bl-swiss-poster.json",
+  "name": "Swiss Poster",
+  "author": "Banana Theme Studio",
+  "type": "layout",
+  "license": "MIT",
+  "version": "1.0.0",
+  "description": "瑞士平面设计风格的海报排版。"
+}

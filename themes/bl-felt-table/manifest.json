@@ -1,0 +1,10 @@
+{
+  "id": "bl-felt-table",
+  "entry": "bl-felt-table.json",
+  "name": "Felt Table",
+  "author": "Banana Theme Studio",
+  "type": "layout",
+  "license": "MIT",
+  "version": "1.0.0",
+  "description": "绿色牌桌上，主机以扇形扑克牌展开。"
+}

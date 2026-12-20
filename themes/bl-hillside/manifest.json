@@ -1,0 +1,10 @@
+{
+  "id": "bl-hillside",
+  "entry": "bl-hillside.json",
+  "name": "Hillside",
+  "author": "BananaOS",
+  "type": "layout",
+  "license": "MIT",
+  "version": "1.0.0",
+  "description": "复古桌面、任务栏与文件夹式游戏库。"
+}

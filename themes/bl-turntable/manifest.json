@@ -1,0 +1,10 @@
+{
+  "id": "bl-turntable",
+  "entry": "bl-turntable.json",
+  "name": "Turntable",
+  "author": "BananaOS",
+  "type": "layout",
+  "license": "MIT",
+  "version": "1.0.0",
+  "description": "上屏展示旋转唱片，下屏横向切换游戏磁贴。"
+}

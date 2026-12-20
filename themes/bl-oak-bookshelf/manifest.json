@@ -1,0 +1,10 @@
+{
+  "id": "bl-oak-bookshelf",
+  "entry": "bl-oak-bookshelf.json",
+  "name": "Oak Bookshelf",
+  "author": "Banana Theme Studio",
+  "type": "layout",
+  "license": "MIT",
+  "version": "1.0.0",
+  "description": "暖色橡木书架，配有黄铜铭牌和索引卡抽屉。"
+}

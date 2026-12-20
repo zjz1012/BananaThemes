@@ -64,11 +64,12 @@ function render(){
   }
   el('figure').hidden=!t.preview
   if(t.preview){
-   el('figure').style.setProperty('--bg',t.palette[1]||'#20242b')
+   el('figure').style.setProperty('--bg',/^#[0-6]/i.test(t.palette[1]||'')?t.palette[1]:'#252932')
    const tabs=[...card.querySelectorAll('.tabs button')],images=[...card.querySelectorAll('img')]
    function show(n){
     tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
     images.forEach((img,i)=>{
+     img.loading=main.children.length<2?'eager':'lazy'
      img.src=t.preview+(n?'lib':'home')+(i?'-bot.png':'-top.png')
      img.alt=t.name+' '+tabs[n].textContent+(i?'下屏':'上屏')
     })
@@ -85,7 +86,7 @@ function render(){
   el('small').textContent=['作者 '+t.author,t.type==='layout'?'布局':'配色','v'+t.version,t.license].join(' · ')
   el('p').textContent=t.description+(t.min_os_version?' 需要 OS ≥ '+t.min_os_version:'')
   el('.download').href=t.download
-  el('.download').textContent='下载 ZIP ↓  '+(t.size<1024?t.size+' B':(t.size/1024).toFixed(1)+' KB')
+  el('.download').textContent='下载 ZIP ↓  '+(t.size>=1048576?(t.size/1048576).toFixed(1)+' MB':t.size<1024?t.size+' B':(t.size/1024).toFixed(1)+' KB')
   el('.edit').hidden=!catalog.studio
   el('.edit').href=catalog.studio+'?catalog='+encodeURIComponent(t.id)
   main.append(card)

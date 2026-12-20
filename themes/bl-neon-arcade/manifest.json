@@ -1,0 +1,10 @@
+{
+  "id": "bl-neon-arcade",
+  "entry": "bl-neon-arcade.json",
+  "name": "Neon Arcade",
+  "author": "Banana Theme Studio",
+  "type": "layout",
+  "license": "MIT",
+  "version": "1.0.0",
+  "description": "霓虹落日与透视网格，复古街机厅的高分榜。"
+}

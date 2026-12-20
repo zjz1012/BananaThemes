@@ -1,0 +1,10 @@
+{
+  "id": "bl-classic",
+  "entry": "bl-classic.json",
+  "name": "Classic",
+  "author": "BananaOS",
+  "type": "layout",
+  "license": "MIT",
+  "version": "1.0.0",
+  "description": "经典双屏菜单布局，来自 BananaOS 文档示例。"
+}

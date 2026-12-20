@@ -1,0 +1,26 @@
+MIT License
+
+Copyright (c) 2026 JorreFog and the Banana contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Source: https://github.com/zjz1012/BananaLinux/blob/b1ca1ff3c7d2c64880057feb0955800cf553dd7d/system/rootfs/usr/share/banana/themes/glass-light.json
+Repackaged with isolated resource paths by BananaThemes.
+| The Glass themes' console icons (Canvas's system icons, trimmed and resized to 192 px PNGs; the others in that folder are Banana's own drawings) | system/rootfs/usr/share/banana/themes/glass/icons (nds, gba, gbc, gb, nes, snes, megadrive, psx, n64, gameandwatch, psp, arcade, neogeo, cps1, cps2, cps3, ports, pico-8) | [Canvas](https://github.com/Siddy212/canvas-es) by Siddy212, _inc/systems/carousel-icons-icons | CC0 1.0 |
+https://creativecommons.org/publicdomain/zero/1.0/

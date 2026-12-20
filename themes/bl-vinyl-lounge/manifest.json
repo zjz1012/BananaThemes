@@ -1,0 +1,10 @@
+{
+  "id": "bl-vinyl-lounge",
+  "entry": "bl-vinyl-lounge.json",
+  "name": "Vinyl Lounge",
+  "author": "Banana Theme Studio",
+  "type": "layout",
+  "license": "MIT",
+  "version": "1.0.0",
+  "description": "以黑胶唱片为灵感的音乐休息室。"
+}

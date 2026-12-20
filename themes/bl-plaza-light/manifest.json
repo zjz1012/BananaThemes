@@ -1,0 +1,10 @@
+{
+  "id": "bl-plaza-light",
+  "entry": "bl-plaza-light.json",
+  "name": "Plaza light",
+  "author": "BananaOS",
+  "type": "layout",
+  "license": "MIT + CC BY 4.0 + OFL 1.1",
+  "version": "1.0.0",
+  "description": "浅色条纹与圆点背景，搭配彩色主机磁贴。"
+}

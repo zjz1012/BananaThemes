@@ -1,0 +1,10 @@
+{
+  "id": "bl-comic-panel",
+  "entry": "bl-comic-panel.json",
+  "name": "Comic Panel",
+  "author": "Banana Theme Studio",
+  "type": "layout",
+  "license": "MIT",
+  "version": "1.0.0",
+  "description": "漫画网点、对白气泡和醒目的 POW! 选中效果。"
+}

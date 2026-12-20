@@ -1,0 +1,10 @@
+{
+  "id": "bl-plaza-dark",
+  "entry": "bl-plaza-dark.json",
+  "name": "Plaza dark",
+  "author": "BananaOS",
+  "type": "layout",
+  "license": "MIT + CC BY 4.0 + OFL 1.1",
+  "version": "1.0.0",
+  "description": "夜间广场的彩色磁贴，使用 L、R 调整网格大小。"
+}
