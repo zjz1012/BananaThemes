@@ -1,0 +1,10 @@
+{
+  "id": "banana-dusk",
+  "name": "Banana Dusk",
+  "description": "深紫底色搭配香蕉黄高亮，适合夜间浏览。",
+  "version": "1.0.0",
+  "author": "BananaThemes",
+  "license": "MIT",
+  "type": "color",
+  "entry": "banana-dusk.json"
+}

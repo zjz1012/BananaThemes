@@ -1,0 +1,24 @@
+{
+  "name": "Mint Arcade",
+  "base": "dark",
+  "accent": "#62efbd",
+  "colors": {
+    "screenBg": "#071e20",
+    "screenBand": "#103435",
+    "screenFrame": "#071e20",
+    "panelBand": "#103435",
+    "panelBody": "#103435",
+    "panelLow": "#071e20",
+    "chipBand": "#103435",
+    "chipBody": "#071e20",
+    "bubbleBand": "#103435",
+    "bubbleBody": "#103435",
+    "bubbleLow": "#071e20",
+    "sheetBase": "#103435",
+    "trackBg": "#071e20",
+    "railBg": "#071e20",
+    "ink": "#effff8",
+    "muted": "#99c9c0",
+    "line": "#285957"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "mint-arcade",
+  "name": "Mint Arcade",
+  "description": "墨绿色面板与薄荷绿选框，灵感来自街机显示器。",
+  "version": "1.0.0",
+  "author": "BananaThemes",
+  "license": "MIT",
+  "type": "color",
+  "entry": "mint-arcade.json"
+}

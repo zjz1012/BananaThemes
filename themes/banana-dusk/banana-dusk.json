@@ -1,0 +1,24 @@
+{
+  "name": "Banana Dusk",
+  "base": "dark",
+  "accent": "#ffd15e",
+  "colors": {
+    "screenBg": "#161326",
+    "screenBand": "#282341",
+    "screenFrame": "#161326",
+    "panelBand": "#282341",
+    "panelBody": "#282341",
+    "panelLow": "#161326",
+    "chipBand": "#282341",
+    "chipBody": "#161326",
+    "bubbleBand": "#282341",
+    "bubbleBody": "#282341",
+    "bubbleLow": "#161326",
+    "sheetBase": "#282341",
+    "trackBg": "#161326",
+    "railBg": "#161326",
+    "ink": "#fff6df",
+    "muted": "#c0b6dd",
+    "line": "#4e4266"
+  }
+}
